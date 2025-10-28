@@ -1,20 +1,10 @@
-resource "azurerm_policy_definition" "allowed_locations" {
-  name         = "allowed-locations-policy"
-  policy_type  = "Custom"
-  mode         = "All"
-  display_name = "Allowed Locations"
+resource "azurerm_policy_definition" "this" {
+  name         = var.policy_name
+  policy_type  = var.policy_type
+  mode         = var.policy_mode
+  display_name = var.policy_display_name
+  description  = var.policy_description
 
-  policy_rule = <<POLICY_RULE
-{
-  "if": {
-    "not": {
-      "field": "location",
-      "in": ["eastus", "westeurope"]
-    }
-  },
-  "then": {
-    "effect": "Deny"
-  }
-}
-POLICY_RULE
+  policy_rule = var.policy_rule
+  metadata    = var.policy_metadata
 }
